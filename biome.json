@@ -7,7 +7,7 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["**", "!fixtures"]
+    "includes": ["**", "!fixtures", "!bench/suites", "!bench/results"]
   },
   "formatter": {
     "enabled": true,

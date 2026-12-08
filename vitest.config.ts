@@ -11,7 +11,7 @@ export default defineConfig({
     },
   },
   test: {
-    include: ["packages/*/test/**/*.test.ts"],
+    include: ["packages/*/test/**/*.test.ts", "bench/test/**/*.test.ts"],
     // Live tests call paid APIs; run them explicitly with `pnpm test:live`.
     exclude: ["**/node_modules/**", "**/*.live.test.ts"],
     environment: "node",

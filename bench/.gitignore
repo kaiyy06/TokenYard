@@ -1,0 +1,6 @@
+# Cloned repositories and datasets
+.cache/
+# Per-run gateway data, agent logs and workspaces; results.jsonl and REPORT.md are kept
+results/*/homes/
+results/*/logs/
+results/*/work/

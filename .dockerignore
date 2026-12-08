@@ -6,3 +6,5 @@ fixtures
 learning
 .git
 *.db
+bench/.cache
+bench/results
