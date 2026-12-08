@@ -1,0 +1,46 @@
+name: Bug report
+description: Something went wrong with the gateway, routing or the command line.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please never paste API keys or prompt content. `tokenyard stats --export jsonl` holds
+        no prompt text and is safe to share.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `tokenyard doctor`
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Agent
+      multiple: true
+      options: [Claude Code, Codex CLI, OpenCode, Other]
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Routing mode
+      options: [off (no config.yaml), shadow, route]
+  - type: input
+    id: version
+    attributes:
+      label: TokenYard version, Node version and OS
+      placeholder: tokenyard 1.0.0, Node 22.12, Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Gateway output or errors
+      render: text
