@@ -1,13 +1,14 @@
 # TokenYard
 
-> **Status: pre-alpha.** Under active development. Not ready for use yet.
+> **Status: release candidate.** Everything for v1.0 is built. v1.0 ships once the public
+> benchmark shows lower cost with a pass rate within 2 points of the baseline.
 
 TokenYard is a local gateway for coding agents such as Claude Code, Codex CLI and
 OpenCode. It uses small, cheap **decision models** (for example TypeSafe Jev or
 the open-weight Kev) to send each task to the cheapest model and reasoning effort
 that can handle it, and it shows you exactly how much you saved.
 
-## How it will work
+## How it works
 
 ```
 coding agent ──► tokenyard (localhost) ──► your model provider
@@ -31,6 +32,7 @@ tokenyard init        # points Claude Code, Codex and OpenCode at the gateway (u
 tokenyard start       # in a second terminal
 tokenyard doctor      # checks the setup
 tokenyard stats       # after using an agent for a while
+tokenyard decide "rename foo to bar"   # see how the decider judges a message
 ```
 
 Or run it in a container: see [docs/docker.md](docs/docker.md).
@@ -72,6 +74,28 @@ tiers:
 A request is only routed when the model it asks for is one of the tier models. Anything else
 is treated as a choice the user made and left alone, as are the agent's own cheap-tier calls.
 
+## Documentation
+
+- [How routing works](docs/routing.md): tiers, the cache-aware policy, shadow mode, config
+- [Privacy and security](docs/privacy.md): exactly what is stored and what leaves your machine
+- [Setting up each agent](docs/agents.md): what `tokenyard init` changes
+- [Running in Docker](docs/docker.md)
+- [FAQ](docs/faq.md)
+- [Command reference](packages/cli/README.md)
+- [`@tokenyard/decider`](packages/decider/README.md): the decision-model client, usable on its own
+
+## Benchmark
+
+[`bench/`](bench) runs real coding tasks with Claude Code three ways: unchanged, routed by
+TypeSafe Jev, and routed by a local Kev. It measures cost, tokens, pass rate and time, and
+checks the launch gate. Results, including the bad ones, are published under `bench/results`.
+See [bench/README.md](bench/README.md) to reproduce them.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Report security issues privately, as described in
+[SECURITY.md](SECURITY.md).
+
 ## Roadmap
 
 - [x] `@tokenyard/decider`: a typed client for the `/v1/systemone` decision API
@@ -79,7 +103,10 @@ is treated as a choice the user made and left alone, as are the agent's own chea
 - [x] Cache-aware routing policy with a shadow mode
 - [x] `tokenyard init` and `tokenyard doctor` for Claude Code, Codex and OpenCode
 - [x] Docker image
-- [ ] Public, reproducible benchmark
+- [x] Reproducible benchmark harness (smoke suite and SWE-bench Verified)
+- [ ] Published benchmark results and v1.0 release
+- [ ] v1.1: context filtering (keep only the newest tool result)
+- [ ] v1.2: loop detection
 
 ## License
 
