@@ -1,0 +1,43 @@
+name: Live decider check
+
+# Calls the real decision-model APIs once a night, so a change on their side shows up before
+# users notice. Costs a fraction of a cent per run. Skipped when the secret is not set.
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    name: Jev through OpenRouter
+    runs-on: ubuntu-latest
+    env:
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+    steps:
+      - name: Skip without a key
+        if: env.OPENROUTER_API_KEY == ''
+        run: echo "OPENROUTER_API_KEY is not set; nothing to check."
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.OPENROUTER_API_KEY != ''
+
+      - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        if: env.OPENROUTER_API_KEY != ''
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        if: env.OPENROUTER_API_KEY != ''
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - if: env.OPENROUTER_API_KEY != ''
+        run: pnpm install --frozen-lockfile
+
+      - if: env.OPENROUTER_API_KEY != ''
+        run: pnpm build
+
+      - if: env.OPENROUTER_API_KEY != ''
+        run: pnpm test:live
