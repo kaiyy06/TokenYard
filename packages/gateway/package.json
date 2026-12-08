@@ -1,6 +1,6 @@
 {
   "name": "@tokenyard/gateway",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Local pass-through gateway for coding agents (Anthropic and OpenAI formats).",
   "license": "Apache-2.0",
   "repository": {

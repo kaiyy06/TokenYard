@@ -1,6 +1,6 @@
 {
   "name": "@tokenyard/decider",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Typed client for System One decision models (Jev, Kev, Solar Decide) over the /v1/systemone API.",
   "license": "Apache-2.0",
   "repository": {
