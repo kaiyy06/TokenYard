@@ -23,8 +23,9 @@ async function assertDecisionModel(model: string): Promise<void> {
     data?: { architecture?: { modality?: string; output_modalities?: string[] } };
   };
   const architecture = data?.architecture;
+  // The input side may grow (Jev now also takes images); the output must be decisions only.
   const isDecision =
-    architecture?.modality === "text->decisions" &&
+    architecture?.modality?.endsWith("->decisions") === true &&
     architecture.output_modalities?.length === 1 &&
     architecture.output_modalities[0] === "decisions";
   if (!isDecision) {
