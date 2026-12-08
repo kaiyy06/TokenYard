@@ -45,7 +45,8 @@ const schema = z
     tiers: z
       .object({
         anthropic: tierModels.default({
-          fast: "claude-haiku-4-5",
+          // Haiku 4.5 rejects the adaptive thinking and effort settings agents send.
+          fast: "claude-haiku-5-5",
           standard: "claude-sonnet-5-5",
           frontier: "claude-opus-5-5",
         }),

@@ -65,7 +65,7 @@ policy:
   task_changed_threshold: 0.7   # moving down needs a new task as well
   expected_remaining_turns: 8   # how long a session is assumed to continue
 tiers:
-  anthropic: { fast: claude-haiku-4-5, standard: claude-sonnet-5-5, frontier: claude-opus-5-5 }
+  anthropic: { fast: claude-haiku-5-5, standard: claude-sonnet-5-5, frontier: claude-opus-5-5 }
   # openai has no default; set fast, standard and frontier to route OpenAI traffic
 ```
 
