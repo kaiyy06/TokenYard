@@ -15,6 +15,7 @@ afterEach(async () => {
 });
 
 const pricing = new PricingTable({
+  "claude-haiku-4-5": { input: 1e-6, output: 5e-6, cacheRead: 1e-7, cacheWrite: 1.25e-6 },
   "claude-haiku-5-5": { input: 1e-6, output: 5e-6, cacheRead: 1e-7, cacheWrite: 1.25e-6 },
   "claude-sonnet-5-5": { input: 3e-6, output: 15e-6, cacheRead: 3e-7, cacheWrite: 3.75e-6 },
   "claude-opus-5-5": { input: 5e-6, output: 25e-6, cacheRead: 5e-7, cacheWrite: 6.25e-6 },
@@ -119,7 +120,11 @@ describe("gateway with a router", () => {
 
   it("logs a pass-through in shadow mode when the routed model could not take the request", async () => {
     const base = config("shadow");
-    const anthropic = { ...base.tiers.anthropic, fast: "claude-haiku-4-5" } as const;
+    const anthropic = {
+      fast: "claude-haiku-4-5",
+      standard: "claude-sonnet-5-5",
+      frontier: "claude-opus-5-5",
+    };
     const router = createRouter({
       config: { ...base, tiers: { ...base.tiers, anthropic } },
       sessions: createSessionStore(),
