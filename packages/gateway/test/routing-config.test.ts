@@ -5,7 +5,7 @@ describe("parseRoutingSettings", () => {
   it("fills every default from an empty file", () => {
     const s = parseRoutingSettings({});
     expect(s.mode).toBe("shadow");
-    expect(s.decider).toMatchObject({ provider: "openrouter", timeoutMs: 800, maxChars: 4000 });
+    expect(s.decider).toMatchObject({ provider: "openrouter", timeoutMs: 1500, maxChars: 4000 });
     expect(s.policy).toEqual({
       upgradeMinConfidence: 0.5,
       downgradeMinConfidence: 0.75,

@@ -86,7 +86,7 @@ describe("decide", () => {
       baseURL: "https://openrouter.ai/api/v1",
       model: "typesafe/jev-1.13",
       apiKey: "k",
-      timeoutMs: 800,
+      timeoutMs: 1500,
     });
     expect(call?.request.state).toMatchObject({
       task_goal: "rename foo to bar",

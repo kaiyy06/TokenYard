@@ -75,7 +75,7 @@ decide options:
   --provider <name>           openrouter, typesafe or kev-local (default: config.yaml)
   --model <id>                Decider model (default: the provider's)
   --base-url <url>            Decider API root, for a self-hosted decider
-  --timeout-ms <n>            Time budget for the call (default: config.yaml, 800)
+  --timeout-ms <n>            Time budget for the call (default: config.yaml, 1500)
   --json                      Print the full answer as JSON
 
 Common options:

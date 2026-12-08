@@ -22,7 +22,8 @@ const schema = z
         model: z.string().min(1).optional(),
         base_url: z.url().optional(),
         api_key_env: z.string().min(1).optional(),
-        timeout_ms: z.number().int().positive().max(10_000).default(800),
+        // Jev answers in about 0.6 to 0.85 s; a tighter budget drops a share of turns.
+        timeout_ms: z.number().int().positive().max(10_000).default(1500),
         send: z
           .object({
             max_chars: z.number().int().positive().default(4000),
