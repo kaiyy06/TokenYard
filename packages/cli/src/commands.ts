@@ -44,6 +44,7 @@ Usage:
   tokenyard stats [options]   Show recorded usage and spend
   tokenyard init [agent]      Point Claude Code, Codex or OpenCode at the gateway
   tokenyard doctor [options]  Check that everything is set up and working
+  tokenyard decide <message>  Ask the decider how it would route a message
 
 start options:
   --port <n>                  Port to listen on (default 8787)
@@ -66,6 +67,16 @@ init options:
 
 doctor options:
   --port <n>                  Port the gateway runs on (default 8787)
+
+decide options:
+  --goal <text>               The task the session started with (default: the message)
+  --turn <n>                  Which user turn this is (default 1)
+  --tools <a,b>               Tools the agent used recently
+  --provider <name>           openrouter, typesafe or kev-local (default: config.yaml)
+  --model <id>                Decider model (default: the provider's)
+  --base-url <url>            Decider API root, for a self-hosted decider
+  --timeout-ms <n>            Time budget for the call (default: config.yaml, 800)
+  --json                      Print the full answer as JSON
 
 Common options:
   --home <dir>                Data directory (default ~/.tokenyard, or $TOKENYARD_HOME)
