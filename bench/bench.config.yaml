@@ -1,0 +1,33 @@
+# The three setups from the benchmark plan. Each setup is a TokenYard config.yaml, written
+# exactly as it would be in ~/.tokenyard/config.yaml.
+
+agent:
+  command: claude
+  # The agent asks for the frontier model, as most people run it. Routing can only move a
+  # request to another tier from a model in the tier map.
+  model: claude-opus-5-5
+  # Headless runs cannot answer permission prompts. Run the benchmark in a VM or container.
+  args: [--dangerously-skip-permissions]
+  timeout_minutes: 30
+
+repeats: 1
+
+setups:
+  # Requests go through the gateway with routing off, so the baseline is measured the same way.
+  baseline:
+    mode: off
+
+  # TypeSafe Jev through OpenRouter. Needs OPENROUTER_API_KEY.
+  jev:
+    mode: route
+    decider:
+      provider: openrouter
+      model: typesafe/jev-1.13
+
+  # Kev served locally:
+  #   uv run --extra serve python -m kev.serve --run jaredpalmer/kev-4b --port 8009
+  kev:
+    mode: route
+    decider:
+      provider: kev-local
+      timeout_ms: 3000
