@@ -34,7 +34,7 @@ is treated as your explicit choice and left alone.
 4. **Ask the decider.** For a new user turn, the decider gets a short description of the turn
    (see [privacy.md](privacy.md)) and three questions in one call: which tier, how much
    effort (none, low, medium, high), and whether this is a new, unrelated task. The call has a
-   time budget (800 ms by default); past it, or on any error, the request goes through
+   time budget (1.5 s by default); past it, or on any error, the request goes through
    unchanged.
 5. **Apply the policy** (below), which may keep the current model even when the decider
    suggests another.
@@ -120,7 +120,7 @@ mode: shadow                    # off | shadow | route
 decider:
   provider: openrouter          # openrouter | typesafe | kev-local
   # model, base_url and api_key_env default from the provider
-  timeout_ms: 800
+  timeout_ms: 1500
   send: { max_chars: 4000, include_tool_names: true }
 policy:
   upgrade_min_confidence: 0.5

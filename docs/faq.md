@@ -24,9 +24,9 @@ nothing.
 
 ### Does it add latency?
 
-Only on a new user turn, by the decider's response time (a few hundred milliseconds hosted,
+Only on a new user turn, by the decider's response time (about 0.6 to 0.8 s for Jev,
 about a second for Kev on a CPU). Continuations and streaming are not slowed. The decider has
-a hard time budget (800 ms by default), after which the request goes through unchanged.
+a hard time budget (1.5 s by default), after which the request goes through unchanged.
 
 ### Does it see my code?
 

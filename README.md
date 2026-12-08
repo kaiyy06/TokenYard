@@ -59,7 +59,7 @@ mode: shadow
 decider:
   provider: openrouter          # or typesafe, kev-local
   # model, base_url and api_key_env default from the provider
-  timeout_ms: 800               # past this the request goes through unchanged
+  timeout_ms: 1500              # past this the request goes through unchanged
   send: { max_chars: 4000, include_tool_names: true }
 policy:
   upgrade_min_confidence: 0.5   # moving to a bigger model or more effort
