@@ -1,7 +1,10 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "paths": { "@tokenyard/gateway": ["../gateway/src/index.ts"] }
+    "paths": {
+      "@tokenyard/decider": ["../decider/src/index.ts"],
+      "@tokenyard/gateway": ["../gateway/src/index.ts"]
+    }
   },
   "include": ["src", "test"]
 }
