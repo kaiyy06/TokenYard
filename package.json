@@ -21,12 +21,15 @@
     "record": "pnpm --filter @tokenyard/recorder build && node packages/recorder/dist/cli.mjs record",
     "scrub": "pnpm --filter @tokenyard/recorder build && node packages/recorder/dist/cli.mjs scrub",
     "bench": "pnpm build && node bench/dist/cli.mjs",
+    "changeset": "changeset",
+    "release": "pnpm build && changeset publish",
     "lint": "biome check .",
     "format": "biome check --write ."
   },
   "devDependencies": {
     "@arethetypeswrong/core": "^0.18.5",
     "@biomejs/biome": "2.5.14",
+    "@changesets/cli": "^3.1.0",
     "@types/node": "^22.20.4",
     "publint": "^0.3.24",
     "typescript": "7.0.2",
