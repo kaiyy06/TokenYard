@@ -6,7 +6,7 @@ import { createSessionStore } from "../src/routing/session.js";
 import type { Signals } from "../src/routing/types.js";
 
 const pricing = new PricingTable({
-  "claude-haiku-4-5": { input: 1e-6, output: 5e-6, cacheRead: 1e-7, cacheWrite: 1.25e-6 },
+  "claude-haiku-5-5": { input: 1e-6, output: 5e-6, cacheRead: 1e-7, cacheWrite: 1.25e-6 },
   "claude-sonnet-5-5": { input: 3e-6, output: 15e-6, cacheRead: 3e-7, cacheWrite: 3.75e-6 },
   "gpt-5-mini": { input: 2.5e-7, output: 2e-6, cacheRead: 2.5e-8, cacheWrite: 2.5e-7 },
   "gpt-5": { input: 1.25e-6, output: 1e-5, cacheRead: 1.25e-7, cacheWrite: 1.25e-6 },
@@ -18,7 +18,7 @@ const config = (mode: RouterConfig["mode"]): RouterConfig => ({
   mode,
   tiers: {
     anthropic: {
-      fast: "claude-haiku-4-5",
+      fast: "claude-haiku-5-5",
       standard: "claude-sonnet-5-5",
       frontier: "claude-opus-5-5",
     },
@@ -67,7 +67,7 @@ describe("router", () => {
     expect(d).toMatchObject({
       action: "route",
       decided: true,
-      model: "claude-haiku-4-5",
+      model: "claude-haiku-5-5",
       target: { tier: "fast", effort: "none" },
       deciderLatencyMs: 90,
     });
@@ -76,7 +76,7 @@ describe("router", () => {
   it("only logs in shadow mode but still reports the decision", async () => {
     const { router } = harness("shadow", ok(signals()));
     const d = await router.decide("/v1/messages", turn("rename foo to bar"));
-    expect(d).toMatchObject({ action: "shadow", model: "claude-haiku-4-5" });
+    expect(d).toMatchObject({ action: "shadow", model: "claude-haiku-5-5" });
   });
 
   it("does nothing when off", async () => {
@@ -90,7 +90,7 @@ describe("router", () => {
     await router.decide("/v1/messages", turn("rename foo to bar"));
     const d = await router.decide("/v1/messages", turn("rename foo to bar", toolRound));
     expect(calls()).toBe(1);
-    expect(d).toMatchObject({ reason: "continuation", decided: false, model: "claude-haiku-4-5" });
+    expect(d).toMatchObject({ reason: "continuation", decided: false, model: "claude-haiku-5-5" });
   });
 
   it("forwards unchanged when the decider fails", async () => {
@@ -125,7 +125,7 @@ describe("router", () => {
     const { router, calls } = harness("route", ok(signals()));
     const d = await router.decide("/v1/messages", {
       ...turn("title this"),
-      model: "claude-haiku-4-5",
+      model: "claude-haiku-5-5",
     });
     expect(d.action).toBe("passthrough");
     expect(calls()).toBe(0);
@@ -176,7 +176,7 @@ describe("router without an OpenAI tier map", () => {
         mode: "route",
         tiers: {
           anthropic: {
-            fast: "claude-haiku-4-5",
+            fast: "claude-haiku-5-5",
             standard: "claude-sonnet-5-5",
             frontier: "claude-opus-5-5",
           },

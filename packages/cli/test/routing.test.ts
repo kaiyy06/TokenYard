@@ -34,7 +34,7 @@ async function tempHome(config?: string): Promise<string> {
 }
 
 const pricing = new PricingTable({
-  "claude-haiku-4-5": { input: 1e-6, output: 5e-6, cacheRead: 1e-7, cacheWrite: 1.25e-6 },
+  "claude-haiku-5-5": { input: 1e-6, output: 5e-6, cacheRead: 1e-7, cacheWrite: 1.25e-6 },
   "claude-sonnet-5-5": { input: 3e-6, output: 15e-6, cacheRead: 3e-7, cacheWrite: 3.75e-6 },
 });
 
@@ -126,7 +126,7 @@ describe("start with routing", () => {
     expect(db.list()[0]?.routing).toMatchObject({
       action: "shadow",
       tier: "fast",
-      model: "claude-haiku-4-5",
+      model: "claude-haiku-5-5",
     });
     db.close();
   });
@@ -141,7 +141,7 @@ describe("start with routing", () => {
     );
     cleanup.push(() => running.close());
     await sendOne(running.gateway.url);
-    expect(JSON.parse(up.bodies[0] ?? "{}").model).toBe("claude-haiku-4-5");
+    expect(JSON.parse(up.bodies[0] ?? "{}").model).toBe("claude-haiku-5-5");
   });
 
   it("turns routing off, with a note, when the decider key is missing", async () => {

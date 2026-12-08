@@ -15,7 +15,7 @@ afterEach(async () => {
 });
 
 const pricing = new PricingTable({
-  "claude-haiku-4-5": { input: 1e-6, output: 5e-6, cacheRead: 1e-7, cacheWrite: 1.25e-6 },
+  "claude-haiku-5-5": { input: 1e-6, output: 5e-6, cacheRead: 1e-7, cacheWrite: 1.25e-6 },
   "claude-sonnet-5-5": { input: 3e-6, output: 15e-6, cacheRead: 3e-7, cacheWrite: 3.75e-6 },
   "claude-opus-5-5": { input: 5e-6, output: 25e-6, cacheRead: 5e-7, cacheWrite: 6.25e-6 },
 });
@@ -24,7 +24,7 @@ const config = (mode: RouterConfig["mode"]): RouterConfig => ({
   mode,
   tiers: {
     anthropic: {
-      fast: "claude-haiku-4-5",
+      fast: "claude-haiku-5-5",
       standard: "claude-sonnet-5-5",
       frontier: "claude-opus-5-5",
     },
@@ -45,7 +45,7 @@ const toFast: Classification = {
 
 const REPLY = JSON.stringify({
   id: "m",
-  model: "claude-haiku-4-5",
+  model: "claude-haiku-5-5",
   usage: { input_tokens: 10, output_tokens: 5 },
 });
 
@@ -111,9 +111,30 @@ describe("gateway with a router", () => {
     expect(row?.routing).toMatchObject({
       action: "shadow",
       tier: "fast",
-      model: "claude-haiku-4-5",
+      model: "claude-haiku-5-5",
       decided: true,
       deciderMs: 50,
+    });
+  });
+
+  it("logs a pass-through in shadow mode when the routed model could not take the request", async () => {
+    const base = config("shadow");
+    const anthropic = { ...base.tiers.anthropic, fast: "claude-haiku-4-5" } as const;
+    const router = createRouter({
+      config: { ...base, tiers: { ...base.tiers, anthropic } },
+      sessions: createSessionStore(),
+      pricing,
+      classify: async () => toFast,
+    });
+    const t = await setup(router);
+    await (await post(t.gateway.url, body)).text();
+    await t.exchanged;
+
+    expect(t.seen()?.body.toString()).toBe(body);
+    const [row] = t.store.list() as UsageRecord[];
+    expect(row?.routing).toMatchObject({
+      action: "passthrough",
+      reason: "could not rewrite request",
     });
   });
 
@@ -124,7 +145,7 @@ describe("gateway with a router", () => {
 
     const sent = t.seen();
     const json = JSON.parse(sent?.body.toString() ?? "{}");
-    expect(json.model).toBe("claude-haiku-4-5");
+    expect(json.model).toBe("claude-haiku-5-5");
     expect(json.output_config.effort).toBe("low");
     expect(json.messages).toEqual([{ role: "user", content: "rename foo to bar" }]);
     expect(Number(sent?.headers["content-length"])).toBe(sent?.body.length);

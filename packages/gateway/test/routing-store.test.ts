@@ -19,7 +19,7 @@ const routing: RoutingRecord = {
   reason: "tier standard->fast",
   tier: "fast",
   effort: "low",
-  model: "claude-haiku-4-5",
+  model: "claude-haiku-5-5",
   decided: true,
   deciderMs: 85,
   deciderCostUsd: 0.00002,
@@ -80,7 +80,7 @@ describe("routing in the usage store", () => {
 describe("createUsageRecorder routing", () => {
   const pricing = new PricingTable({
     "claude-sonnet-5-5": { input: 3e-6, output: 15e-6, cacheRead: 3e-7, cacheWrite: 3.75e-6 },
-    "claude-haiku-4-5": { input: 1e-6, output: 5e-6, cacheRead: 1e-7, cacheWrite: 1.25e-6 },
+    "claude-haiku-5-5": { input: 1e-6, output: 5e-6, cacheRead: 1e-7, cacheWrite: 1.25e-6 },
   });
   const usage = { inputTokens: 1000, outputTokens: 100, cacheReadTokens: 0, cacheWriteTokens: 0 };
   const exchange = (action: "shadow" | "route") => ({
@@ -92,13 +92,13 @@ describe("createUsageRecorder routing", () => {
     totalMs: 2,
     startedAt: 1,
     requestModel: "claude-sonnet-5-5",
-    model: action === "route" ? "claude-haiku-4-5" : "claude-sonnet-5-5",
+    model: action === "route" ? "claude-haiku-5-5" : "claude-sonnet-5-5",
     usage,
     routing: {
       action,
       reason: "r",
       decided: true,
-      model: "claude-haiku-4-5",
+      model: "claude-haiku-5-5",
       target: { tier: "fast" as const, effort: "low" as const },
     },
   });

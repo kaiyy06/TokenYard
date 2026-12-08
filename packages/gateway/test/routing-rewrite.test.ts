@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { rewriteRequest } from "../src/routing/rewrite.js";
+import { predatesAdaptiveThinking, rewriteRequest } from "../src/routing/rewrite.js";
 import type { Effort, Tier } from "../src/routing/types.js";
 
 const send = (
@@ -23,9 +23,9 @@ describe("rewriteRequest", () => {
       thinking: { type: "adaptive" },
       messages: [{ role: "user", content: "hi" }],
     };
-    expect(send("/v1/messages", body, "claude-haiku-4-5")).toEqual({
+    expect(send("/v1/messages", body, "claude-haiku-5-5")).toEqual({
       ...body,
-      model: "claude-haiku-4-5",
+      model: "claude-haiku-5-5",
       output_config: { effort: "low" },
     });
   });
@@ -72,5 +72,45 @@ describe("rewriteRequest", () => {
     expect(
       rewriteRequest("/v1/models", Buffer.from("{}"), "m", { tier: "fast", effort: "low" }),
     ).toBeUndefined();
+  });
+
+  it("refuses to send adaptive thinking or effort to a model older than 4.6", () => {
+    const messages = [{ role: "user", content: "x" }];
+    expect(
+      send(
+        "/v1/messages",
+        { model: "claude-opus-5-5", thinking: { type: "adaptive" }, messages },
+        "claude-haiku-4-5",
+      ),
+    ).toBeUndefined();
+    expect(
+      send(
+        "/v1/messages",
+        { model: "claude-opus-5-5", output_config: { effort: "high" }, messages },
+        "claude-haiku-4-5-20251001",
+      ),
+    ).toBeUndefined();
+    // A plain request is fine on an older model.
+    expect(
+      send("/v1/messages", { model: "claude-opus-5-5", messages }, "claude-haiku-4-5"),
+    ).toEqual({ model: "claude-haiku-4-5", messages });
+  });
+});
+
+describe("predatesAdaptiveThinking", () => {
+  it.each([
+    ["claude-haiku-4-5", true],
+    ["claude-haiku-4-5-20251001", true],
+    ["anthropic/claude-sonnet-4.5", true],
+    ["claude-opus-4-1", true],
+    ["claude-sonnet-4", true],
+    ["claude-3-5-haiku", true],
+    ["claude-sonnet-4-6", false],
+    ["claude-opus-4-8", false],
+    ["claude-haiku-5-5", false],
+    ["claude-sonnet-5", false],
+    ["gpt-5-mini", false],
+  ])("%s -> %s", (model, expected) => {
+    expect(predatesAdaptiveThinking(model)).toBe(expected);
   });
 });

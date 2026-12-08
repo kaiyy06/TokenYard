@@ -269,11 +269,12 @@ export async function startGateway(options: GatewayOptions = {}): Promise<Gatewa
             options.routerTimeoutMs ?? 2000,
           );
           routing = decision;
-          if (decision?.action === "route" && decision.model && decision.target) {
+          if (decision && decision.action !== "passthrough" && decision.model && decision.target) {
+            // Shadow mode checks the rewrite too, so it only logs routes that could really happen.
             const rewritten = rewriteRequest(path, original, decision.model, decision.target);
-            if (rewritten) body = rewritten;
-            else
+            if (!rewritten)
               routing = { ...decision, action: "passthrough", reason: "could not rewrite request" };
+            else if (decision.action === "route") body = rewritten;
           }
         } catch {
           // Fail open: forward exactly what the agent sent.
