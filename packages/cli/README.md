@@ -1,13 +1,15 @@
 # tokenyard
 
-A local gateway for coding agents that shows what they spend. Pre-alpha: it currently records
-usage and passes requests through unchanged. Routing comes later.
+A local gateway for coding agents. It records what every request costs and, once you turn
+routing on, sends each task to the cheapest model and reasoning effort that can handle it.
+Without a `config.yaml` it only records usage and passes requests through unchanged.
 
 ```sh
 tokenyard init           # point the agents you have installed at the gateway
 tokenyard start          # listen on 127.0.0.1:8787
 tokenyard doctor         # check that everything is wired up
 tokenyard stats          # spend for the last 24 hours
+tokenyard decide "rename foo to bar"   # see how the decider judges a message
 ```
 
 `tokenyard init` edits each agent's own settings, so you do not need to set environment
@@ -51,6 +53,14 @@ Checks the Node version, `config.yaml`, the decider's API key (when routing is o
 gateway is listening, and whether each agent points at it. Warnings are advice; it exits 1 only
 when something is broken.
 
+`tokenyard decide <message> [--goal <text>] [--turn <n>] [--tools a,b] [--json]`
+
+Asks the decider the same three questions the router asks about a new user turn (which tier,
+how much effort, is this a new task) and prints the answers, the model each tier maps to, and
+how long the call took. It uses the decider from `config.yaml`; `--provider`, `--model`,
+`--base-url` and `--timeout-ms` override it, for example to try a local Kev with
+`--provider kev-local`. Exits 1 if the decider fails, which makes it a quick health check.
+
 `tokenyard stats [--since 24h] [--json] [--export jsonl|csv]`
 
 Prints requests, spend, tokens, cache hit rate and latency, with a row per model. `--since`
@@ -61,5 +71,8 @@ Data lives in `~/.tokenyard` (`usage.db`, `pricing.json`). Override with `--home
 
 ## Privacy
 
-Nothing leaves your machine except the requests you send to your provider, and one fetch of the
-public OpenRouter price list per day. Prompts and responses are not stored, only token counts.
+Prompts and responses are never stored, only token counts and routing decisions. Besides the
+requests you send to your provider, two things leave your machine: one fetch of the public
+OpenRouter price list per day, and, only when routing is on, a short excerpt of each new user
+turn sent to the decider (see [docs/privacy.md](../../docs/privacy.md)). With a local Kev
+decider nothing extra leaves your machine at all.

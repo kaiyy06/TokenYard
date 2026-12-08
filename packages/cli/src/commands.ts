@@ -37,7 +37,7 @@ const defaultDeps: Deps = {
   loadPricing: (cacheFile) => loadPricing({ cacheFile }),
 };
 
-export const HELP: string = `tokenyard: a local gateway for coding agents that tracks what they spend
+export const HELP: string = `tokenyard: a local gateway that routes coding-agent requests to the cheapest model that can do the job
 
 Usage:
   tokenyard start [options]   Run the gateway on 127.0.0.1

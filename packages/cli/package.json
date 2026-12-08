@@ -1,7 +1,7 @@
 {
   "name": "tokenyard",
   "version": "0.0.0",
-  "description": "A local gateway for coding agents that tracks what they spend.",
+  "description": "A local gateway for coding agents that routes each task to the cheapest model that can do it, and shows what you saved.",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
