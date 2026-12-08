@@ -7,8 +7,8 @@ export type { Classification, ClassifierOptions } from "./routing/classifier.js"
 export { buildState, createClassifier, QUESTIONS } from "./routing/classifier.js";
 export type { RoutingSettings } from "./routing/config.js";
 export { DEFAULT_SETTINGS, parseRoutingSettings } from "./routing/config.js";
-export type { Router, RouterConfig, RoutingDecision, RoutingMode } from "./routing/router.js";
 export { effortFromScore } from "./routing/policy.js";
+export type { Router, RouterConfig, RoutingDecision, RoutingMode } from "./routing/router.js";
 export { createRouter } from "./routing/router.js";
 export type { SessionStore } from "./routing/session.js";
 export { createSessionStore } from "./routing/session.js";
