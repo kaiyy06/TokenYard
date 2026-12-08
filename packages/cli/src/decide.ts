@@ -47,7 +47,8 @@ export async function decide(
     strict: true,
   });
   const message = positionals.join(" ").trim();
-  if (!message) throw new Error('give a message to judge, e.g. tokenyard decide "rename foo to bar"');
+  if (!message)
+    throw new Error('give a message to judge, e.g. tokenyard decide "rename foo to bar"');
   if (values.provider !== undefined && !isProvider(values.provider)) {
     throw new Error(`unknown provider "${values.provider}" (use ${PROVIDER_NAMES.join(", ")})`);
   }

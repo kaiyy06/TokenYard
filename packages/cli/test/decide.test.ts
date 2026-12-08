@@ -100,7 +100,10 @@ describe("decide", () => {
       "decider:\n  provider: kev-local\n  model: kev-4b\n  timeout_ms: 1500\n",
     );
     const fromFile = fake();
-    await decide(["x", "--home", home], capture().io, { makeDecider: fromFile.makeDecider, env: {} });
+    await decide(["x", "--home", home], capture().io, {
+      makeDecider: fromFile.makeDecider,
+      env: {},
+    });
     expect(fromFile.calls[0]?.options).toMatchObject({
       baseURL: "http://127.0.0.1:8009/v1",
       model: "kev-4b",
