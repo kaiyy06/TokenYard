@@ -5,6 +5,7 @@
   "fixed": [["tokenyard", "@tokenyard/gateway", "@tokenyard/decider"]],
   "linked": [],
   "access": "public",
+  "format": false,
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
   "privatePackages": { "version": false, "tag": false },
