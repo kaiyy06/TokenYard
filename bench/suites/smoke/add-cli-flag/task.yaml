@@ -1,0 +1,7 @@
+tier: standard
+prompt: |
+  `bin/count.mjs` prints the number of lines and words in a file. Add a `--chars` option that
+  also prints the number of characters (Unicode code points, not UTF-16 units), and a `--json`
+  option that prints the counts as a JSON object instead of text. The options can be combined
+  and can come before or after the file name. Update the usage message too.
+check: node --test .tokenyard-check/*.test.mjs

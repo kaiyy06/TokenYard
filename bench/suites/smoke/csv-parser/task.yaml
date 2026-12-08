@@ -1,0 +1,7 @@
+tier: frontier
+prompt: |
+  `parseCsv` in `src/csv.mjs` breaks on some files exported from Excel and Google Sheets.
+  Make it follow RFC 4180: quoted fields can contain commas, line breaks and doubled quotes
+  (""), and lines may end in CRLF or LF. Keep the current options working. Do not add
+  dependencies.
+check: node --test .tokenyard-check/*.test.mjs

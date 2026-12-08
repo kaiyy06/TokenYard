@@ -1,0 +1,5 @@
+tier: fast
+prompt: |
+  Users report that page 2 from `paginate()` repeats the last item of page 1, and that
+  `totalPages` is sometimes one short. Pages are numbered from 1. Fix the bug.
+check: node --test .tokenyard-check/*.test.mjs

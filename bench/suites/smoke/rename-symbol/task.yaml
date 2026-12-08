@@ -1,0 +1,5 @@
+tier: fast
+prompt: |
+  Rename the function `calcTotal` to `computeTotal` everywhere in this project, including
+  every place that calls it. Keep its behaviour the same.
+check: node --test .tokenyard-check/*.test.mjs

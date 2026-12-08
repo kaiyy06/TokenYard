@@ -1,0 +1,5 @@
+tier: standard
+prompt: |
+  Implement `slugify(text, options)` in `src/slugify.mjs`. The rules are in the comment above
+  the function. Do not add dependencies.
+check: node --test .tokenyard-check/*.test.mjs

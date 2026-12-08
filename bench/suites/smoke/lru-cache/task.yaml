@@ -1,0 +1,5 @@
+tier: standard
+prompt: |
+  Implement the `LruCache` class in `src/lru.mjs` as its comments describe. Every operation
+  should be O(1) on average. Do not add dependencies.
+check: node --test .tokenyard-check/*.test.mjs
